@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; media-src 'self' blob: mediastream:; worker-src 'self' blob:;">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Soundings</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-phase="welcome">
+  <main>
+    <header>
+      <h1>Soundings</h1>
+      <p class="tagline">Close your eyes. Your breath becomes the tide.</p>
+    </header>
+
+    <p id="notice" class="notice" hidden>
+      No Presage API key found. Put <code>SMARTSPECTRA_API_KEY=your-key</code> in the <code>.env</code> file, then restart.
+    </p>
+
+    <section class="stage" aria-label="Breathing">
+      <canvas id="wave" aria-hidden="true"></canvas>
+      <div class="readout">
+        <p class="phase" id="phase">Ready to begin</p>
+        <p class="rate"><span id="rate">–</span> <span class="unit">breaths a minute</span></p>
+        <p class="target" id="target-row" hidden>Bell: <span id="target"></span> a minute</p>
+      </div>
+      <div id="preview-wrap" class="preview" data-mode="hidden">
+        <video id="preview" autoplay muted playsinline aria-label="Camera picture"></video>
+      </div>
+      <p id="rec" class="rec" hidden>● REC</p>
+    </section>
+
+    <p id="status" class="status" aria-hidden="true"></p>
+
+    <nav class="controls" aria-label="Controls">
+      <button id="btn-start" aria-keyshortcuts="Space">Start <kbd>Space</kbd></button>
+      <button id="btn-stop" aria-keyshortcuts="Escape" disabled>End <kbd>Esc</kbd></button>
+      <button id="btn-bell" aria-keyshortcuts="G" aria-pressed="false">Bell <kbd>G</kbd></button>
+      <button id="btn-voice" aria-keyshortcuts="V" aria-pressed="true">Voice <kbd>V</kbd></button>
+      <button id="btn-camera" aria-keyshortcuts="C" aria-pressed="false">Picture <kbd>C</kbd></button>
+      <button id="btn-help" aria-keyshortcuts="H">Keys <kbd>H</kbd></button>
+    </nav>
+
+    <footer>
+      <p>Camera frames are processed on this computer by the Presage SmartSpectra SDK and never recorded. Nothing is saved.
+         Presage is contacted to check the app’s key; SDK telemetry is off. For relaxation, not medical use.</p>
+    </footer>
+  </main>
+
+  <div id="live" class="sr-only" role="status" aria-live="polite"></div>
+  <div id="alert" class="sr-only" role="alert" aria-live="assertive"></div>
+
+  <script src="dist/renderer.js"></script>
+</body>
+</html>

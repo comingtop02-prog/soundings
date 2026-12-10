@@ -1,0 +1,31 @@
+{
+  "name": "soundings",
+  "version": "0.1.0",
+  "main": "main.js",
+  "scripts": {
+    "build": "esbuild src/renderer.js --bundle --outfile=dist/renderer.js --platform=browser --format=iife --log-level=warning && esbuild preload.js --bundle --outfile=dist/preload.js --platform=node --format=cjs --external:electron --log-level=warning",
+    "start": "npm run build && electron .",
+    "record": "npm run build && electron . --record"
+  },
+  "keywords": [
+    "smartspectra",
+    "presage",
+    "breathing",
+    "accessibility",
+    "electron"
+  ],
+  "author": "Mohammad Sahid",
+  "license": "MIT",
+  "description": "An eyes-free breathing companion: hear your own breath as the tide, built on the Presage SmartSpectra SDK",
+  "private": true,
+  "dependencies": {
+    "@smartspectra/node-sdk": "^3.5.0"
+  },
+  "devDependencies": {
+    "electron": "43.8.1",
+    "esbuild": "^0.28.2"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  }
+}
